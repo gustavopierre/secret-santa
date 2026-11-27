@@ -53,7 +53,6 @@
   .lang button{background:transparent;color:var(--cream);border:0;font:inherit;font-size:14px;cursor:pointer;padding:2px 6px;border-radius:6px}
   .lang button.active{background:var(--gold);color:var(--ink)}
   .mute{background:transparent;color:var(--cream);border:0;font:inherit;font-size:15px;cursor:pointer;padding:2px 8px;border-radius:999px}
-  .mute.off{animation:pulse 1.4s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,193,90,.7)}50%{box-shadow:0 0 0 8px rgba(232,193,90,0)}}
 
   /* ---------- cards ---------- */
@@ -184,7 +183,7 @@
 
   <div class="toolbar">
     <div class="pill">
-      <button class="mute" id="muteBtn" aria-label="Música">🔇 <span id="muteTxt">Música</span></button>
+      <button class="mute" id="muteBtn" aria-label="Música">🔊 <span id="muteTxt">Mudo</span></button>
     </div>
     <div class="pill lang">
       <button data-lang="pt" class="active">PT</button>
@@ -626,7 +625,7 @@ function confetti(n=60){
   const bgm = $("bgm"), btn = $("muteBtn");
   bgm.volume = 0.25; // baixinho
   const events = ["pointerdown","keydown","touchstart"];
-  const on = ()=> !bgm.paused && !bgm.muted;
+  const on = ()=> !S.muted; // música ligada por padrão (o navegador pode segurar até o 1º clique)
   function ui(){
     btn.firstChild.nodeValue = on() ? "🔊 " : "🔇 ";
     $("muteTxt").textContent = on() ? (S.lang==="pt"?"Mudo":"Mute") : (S.lang==="pt"?"Tocar música":"Play music");
@@ -639,9 +638,9 @@ function confetti(n=60){
     bgm.play().then(stopListening).catch(()=>{});
   }
   btn.onclick = ()=>{
-    if (on()){ bgm.muted = true; S.muted = true; }
-    else { bgm.muted = false; S.muted = false; bgm.play().catch(()=>{}); }
-    stopListening(); save(); ui();
+    if (on()){ bgm.muted = true; S.muted = true; stopListening(); }
+    else { bgm.muted = false; S.muted = false; bgm.play().then(stopListening).catch(()=>{}); }
+    save(); ui();
   };
   ["play","pause","volumechange"].forEach(e=>bgm.addEventListener(e,ui));
   bgm.muted = !!S.muted;
