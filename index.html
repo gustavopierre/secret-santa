@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto · Bundoran 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#062a1c; --green:#0b5d3b; --green2:#13804f; --shamrock:#3fbf6f;
+    --red:#b3122e; --red2:#d6223f; --gold:#e8c15a; --gold2:#f5dc94;
+    --cream:#fff8e7; --ink:#1d1a14; --muted:#cfe6d6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:"Lora",Georgia,"Times New Roman",serif;
+    color:var(--cream);
+    background:
+      radial-gradient(ellipse at 50% -10%, #1d6b48 0%, transparent 60%),
+      radial-gradient(ellipse at 10% 110%, #3a0b16 0%, transparent 50%),
+      linear-gradient(180deg,#05241a 0%, #062a1c 55%, #04170f 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    padding-bottom:140px;
+  }
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:16px}
+
+  /* ---------- header ---------- */
+  header{text-align:center;padding:18px 8px 6px}
+  .garland{font-size:26px;letter-spacing:6px;filter:drop-shadow(0 0 6px rgba(232,193,90,.5));user-select:none}
+  .garland span{display:inline-block;animation:twinkle 2.4s ease-in-out infinite}
+  .garland span:nth-child(2n){animation-delay:.6s}
+  .garland span:nth-child(3n){animation-delay:1.2s}
+  @keyframes twinkle{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:.55;transform:translateY(2px)}}
+  h1{
+    font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;
+    font-size:clamp(34px,7vw,60px);margin:8px 0 0;line-height:1.05;
+    color:var(--gold);text-shadow:0 2px 0 #6b4c0b,0 0 22px rgba(232,193,90,.35);
+  }
+  .irish{font-family:"Uncial Antiqua",Georgia,serif;color:var(--shamrock);font-size:clamp(18px,3.4vw,24px);margin:6px 0 2px}
+  .place{color:var(--muted);font-size:15px;margin:2px 0}
+  .countdown{display:inline-flex;gap:10px;margin:12px 0 4px;flex-wrap:wrap;justify-content:center}
+  .cd{background:rgba(0,0,0,.28);border:1px solid rgba(232,193,90,.4);border-radius:10px;padding:6px 10px;min-width:64px}
+  .cd b{display:block;font-size:22px;color:var(--gold2)}
+  .cd small{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:10px 0 16px}
+  .pill{background:rgba(0,0,0,.3);border:1px solid rgba(232,193,90,.45);border-radius:999px;padding:6px 8px;display:flex;align-items:center;gap:6px}
+  .pill select,.pill button{background:transparent;color:var(--cream);border:0;font:inherit;font-size:14px;cursor:pointer}
+  .pill select option{color:#000}
+  .pill a{color:var(--gold2);font-size:14px;text-decoration:none;padding:0 6px}
+  .pill a:hover{text-decoration:underline}
+  .play{width:34px;height:34px;border-radius:50%!important;background:var(--red)!important;display:grid;place-items:center;font-size:15px!important}
+  .play.on{background:var(--green2)!important;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(63,191,111,.6)}50%{box-shadow:0 0 0 7px rgba(63,191,111,0)}}
+  .lang button{padding:2px 6px;border-radius:6px}
+  .lang button.active{background:var(--gold);color:var(--ink)}
+
+  /* ---------- cards ---------- */
+  .card{
+    position:relative;background:linear-gradient(180deg,#fffaf0,#f7ecd2);color:var(--ink);
+    border-radius:18px;padding:26px 22px 22px;margin:0 0 20px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+    border:3px solid var(--gold);
+    outline:2px solid var(--green);outline-offset:-10px;
+  }
+  .card::before,.card::after{content:"☘";position:absolute;top:-16px;font-size:28px;color:var(--green2);background:#fffaf0;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--gold)}
+  .card::before{left:18px}.card::after{right:18px;content:"🎄";font-size:20px}
+  .card h2{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;color:var(--red);margin:0 0 6px;font-size:26px}
+  .card p.lead{margin:0 0 16px;color:#4a4232;font-size:15px;line-height:1.5}
+  .how{background:#eef7f0;border-left:5px solid var(--green2);border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:14.5px;line-height:1.55;color:#22362a}
+  .how ol{margin:6px 0 0 18px;padding:0}
+  .how summary{cursor:pointer;font-weight:600;color:var(--green)}
+
+  label.f{display:block;font-weight:600;font-size:14px;margin:12px 0 6px;color:#3a3326}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row > *{flex:1 1 160px}
+  input[type=text],input[type=date],select.in{
+    width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;
+    border:2px solid #d8c9a3;background:#fff;color:var(--ink);
+  }
+  input:focus,select.in:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(19,128,79,.2)}
+  .btn{
+    font:inherit;font-weight:600;font-size:15px;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;
+    background:var(--green);color:#fff;transition:transform .08s, filter .15s;flex:0 0 auto;
+  }
+  .btn:hover{filter:brightness(1.12)}
+  .btn:active{transform:translateY(1px)}
+  .btn.red{background:var(--red)}
+  .btn.gold{background:var(--gold);color:var(--ink)}
+  .btn.ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .btn.big{font-size:20px;padding:15px 26px;border-radius:14px;font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;letter-spacing:.5px;
+    background:linear-gradient(180deg,var(--red2),var(--red));box-shadow:0 6px 0 #6d0a1c,0 10px 20px rgba(0,0,0,.25)}
+  .btn.big:active{transform:translateY(4px);box-shadow:0 2px 0 #6d0a1c}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+
+  .names{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .names li{background:var(--green);color:#fff;border-radius:999px;padding:7px 8px 7px 14px;display:flex;align-items:center;gap:8px;font-size:15px;animation:pop .25s ease-out}
+  .names li:nth-child(3n+2){background:var(--red)}
+  .names li:nth-child(3n){background:#8a6a12}
+  .names li button{background:rgba(255,255,255,.22);border:0;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:14px;line-height:1}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  .count{font-size:13px;color:#6b604a;margin-top:8px}
+  .excl{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+  .excl li{background:#fbeef0;border:1px dashed var(--red);border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .excl li button{background:none;border:0;color:var(--red);cursor:pointer;font-size:18px}
+  .center{text-align:center}
+  .msg{min-height:22px;color:var(--red);font-size:14px;margin-top:10px;text-align:center;font-weight:600}
+  hr.div{border:0;text-align:center;margin:18px 0;height:20px}
+  hr.div::after{content:"❄  ☘  ❄";color:var(--green2);letter-spacing:6px}
+
+  /* ---------- reveal grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+  .gift{
+    position:relative;border:0;cursor:pointer;border-radius:14px;padding:46px 10px 14px;min-height:118px;
+    background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;font:inherit;font-size:17px;font-weight:600;
+    box-shadow:0 6px 14px rgba(0,0,0,.25);transition:transform .15s;overflow:hidden;
+  }
+  .gift:nth-child(2n){background:linear-gradient(135deg,var(--green2),var(--green))}
+  .gift:nth-child(3n){background:linear-gradient(135deg,#c9a033,#8a6a12)}
+  .gift::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;transform:translateX(-50%);background:rgba(255,236,170,.8)}
+  .gift::after{content:"🎀";position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:30px}
+  .gift span{position:relative;z-index:1;background:rgba(0,0,0,.35);padding:3px 10px;border-radius:8px;display:inline-block;word-break:break-word}
+  .gift:hover{transform:translateY(-3px) rotate(-1deg)}
+  .gift.seen{filter:saturate(.35) brightness(.85)}
+  .gift.seen::after{content:"✅"}
+  .progress{font-size:14px;color:#4a4232;margin-top:4px}
+  .bar{height:10px;background:#e9dcb8;border-radius:99px;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--shamrock));width:0;transition:width .4s}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .info{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:6px 0 0;font-size:14px;color:#3a3326}
+  .info span{background:#f1e4c2;border-radius:8px;padding:4px 10px}
+  table.all{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+  table.all td{padding:7px 8px;border-bottom:1px solid #e3d5ae}
+  table.all td:nth-child(2){text-align:center;color:var(--red)}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;background:rgba(2,15,9,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.open{display:flex}
+  .modal .box{
+    background:linear-gradient(180deg,#fffaf0,#f3e5c3);color:var(--ink);border-radius:20px;max-width:440px;width:100%;
+    padding:28px 22px;text-align:center;border:3px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.6);animation:pop .25s ease-out
+  }
+  .modal h3{font-family:"Uncial Antiqua",Georgia,serif;font-weight:400;color:var(--green);font-size:26px;margin:0 0 8px}
+  .modal p{line-height:1.5;margin:8px 0}
+  .bigname{font-family:"Uncial Antiqua",Georgia,serif;font-size:clamp(34px,9vw,52px);color:var(--red);margin:10px 0 6px;word-break:break-word;animation:reveal .6s ease-out}
+  @keyframes reveal{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .box-anim{font-size:84px;display:inline-block;animation:shake .35s ease-in-out infinite}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+  .modal .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .warn{font-size:13px;color:#7a5b10;background:#fff1c7;border-radius:8px;padding:8px}
+
+  /* ---------- confetti ---------- */
+  .confetti{position:fixed;top:-20px;z-index:60;pointer-events:none;font-size:22px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+
+  /* ---------- sea (Bundoran surf!) ---------- */
+  .sea{position:fixed;left:0;right:0;bottom:0;height:110px;z-index:0;pointer-events:none;overflow:hidden}
+  .sea svg{position:absolute;bottom:0;width:200%;height:100%}
+  .sea .w1{animation:wave 14s linear infinite;opacity:.55}
+  .sea .w2{animation:wave 9s linear infinite reverse;opacity:.8}
+  @keyframes wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  footer{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
+  footer b{color:var(--gold2)}
+  .hidden{display:none!important}
+  @media (max-width:520px){
+    .card{padding:24px 14px 18px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="garland" aria-hidden="true"><span>🎄</span><span>☘️</span><span>⭐</span><span>🎁</span><span>☘️</span><span>🔔</span><span>🎄</span></div>
+    <h1 data-i="title">Amigo Secreto</h1>
+    <div class="irish">Nollaig Shona Daoibh!</div>
+    <div class="place" data-i="place">Bundoran (Bun Dobhráin) · Co. Donegal · Éire — Natal 2026</div>
+    <div class="countdown" id="countdown"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="pill" title="Música">
+      <button class="play" id="playBtn" aria-label="Play">▶</button>
+      <select id="trackSel" aria-label="Música"></select>
+    </div>
+    <div class="pill">
+      <a id="pogues" href="https://www.youtube.com/results?search_query=The+Pogues+Fairytale+of+New+York" target="_blank" rel="noopener">🎤 Fairytale of New York ↗</a>
+    </div>
+    <div class="pill lang">
+      <button data-lang="pt" class="active">PT</button>
+      <button data-lang="en">EN</button>
+    </div>
+  </div>
+
+  <!-- ============ SETUP ============ -->
+  <section class="card" id="setup">
+    <h2 data-i="setupTitle">Quem vai participar?</h2>
+    <p class="lead" data-i="setupLead">Adicione o nome de todo mundo. Depois é só sortear!</p>
+
+    <details class="how">
+      <summary data-i="howTitle">Como funciona o amigo secreto? 🤔</summary>
+      <div data-i="howBody"></div>
+    </details>
+
+    <label class="f" for="nameIn" data-i="nameLabel">Nome do participante</label>
+    <div class="row">
+      <input type="text" id="nameIn" maxlength="40" autocomplete="off" data-ph="namePh" placeholder="Ex.: Siobhán">
+      <button class="btn" id="addBtn" data-i="add">+ Adicionar</button>
+    </div>
+    <ul class="names" id="names"></ul>
+    <div class="count" id="count"></div>
+
+    <hr class="div">
+
+    <label class="f" data-i="exclLabel">Restrições (opcional) — quem NÃO pode tirar quem</label>
+    <div class="count" style="margin:0 0 6px" data-i="exclHelp">Útil para casais ou pessoas da mesma casa. A regra vale nos dois sentidos.</div>
+    <div class="row">
+      <select class="in" id="exA"></select>
+      <select class="in" id="exB"></select>
+      <button class="btn ghost" id="exAdd" data-i="exAdd">Adicionar regra</button>
+    </div>
+    <ul class="excl" id="excl"></ul>
+
+    <hr class="div">
+
+    <div class="row">
+      <div>
+        <label class="f" for="budget" data-i="budgetLabel">Valor do presente</label>
+        <input type="text" id="budget" maxlength="30" placeholder="€20">
+      </div>
+      <div>
+        <label class="f" for="date" data-i="dateLabel">Dia da troca de presentes</label>
+        <input type="date" id="date" value="2026-12-24">
+      </div>
+    </div>
+
+    <div class="center" style="margin-top:22px">
+      <button class="btn big" id="drawBtn" data-i="draw">🎲 Fazer o sorteio!</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </section>
+
+  <!-- ============ REVEAL ============ -->
+  <section class="card hidden" id="reveal">
+    <h2 data-i="revealTitle">Sorteio feito! 🎉</h2>
+    <p class="lead" data-i="revealLead">Passe o celular/computador de mão em mão. Cada pessoa clica no próprio nome — sozinha, sem ninguém espiando — e descobre quem tirou.</p>
+    <div class="info" id="info"></div>
+    <div class="progress" id="progress"></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="grid" id="grid"></div>
+    <div class="actions">
+      <button class="btn ghost" id="editBtn" data-i="edit">✏️ Editar participantes</button>
+      <button class="btn red" id="redrawBtn" data-i="redraw">🔄 Sortear de novo</button>
+      <button class="btn gold" id="allBtn" data-i="showAll">🕵️ Ver todos (organizador)</button>
+    </div>
+    <div id="allWrap"></div>
+  </section>
+
+  <footer>
+    <span data-i="footer">Feito com ☘️ e ❄️ para o Natal de 2026 em</span> <b>Bundoran</b> · Wild Atlantic Way 🌊
+  </footer>
+</div>
+
+<div class="sea" aria-hidden="true">
+  <svg class="w1" viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#0f4c5c" d="M0 50 Q 90 20 180 50 T 360 50 T 540 50 T 720 50 T 900 50 T 1080 50 T 1260 50 T 1440 50 V110 H0Z"/></svg>
+  <svg class="w2" viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#0a3442" d="M0 70 Q 60 45 120 70 T 240 70 T 360 70 T 480 70 T 600 70 T 720 70 T 840 70 T 960 70 T 1080 70 T 1200 70 T 1320 70 T 1440 70 V110 H0Z"/><path fill="none" stroke="#e8f6ff" stroke-opacity=".5" stroke-width="2" d="M0 70 Q 60 45 120 70 T 240 70 T 360 70 T 480 70 T 600 70 T 720 70 T 840 70 T 960 70 T 1080 70 T 1200 70 T 1320 70 T 1440 70"/></svg>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* =========================================================
+   Textos (Português / English)
+   ========================================================= */
+const T = {
+  pt:{
+    title:"Amigo Secreto",
+    place:"Bundoran (Bun Dobhráin) · Co. Donegal · Éire — Natal 2026",
+    setupTitle:"Quem vai participar?",
+    setupLead:"Adicione o nome de todo mundo. Depois é só sortear!",
+    howTitle:"Como funciona o amigo secreto? 🤔",
+    howBody:`<ol>
+      <li>Todo mundo coloca o nome aqui.</li>
+      <li>O sorteio define, em segredo, <b>quem dá presente para quem</b>. Cada pessoa dá <b>um</b> presente e recebe <b>um</b> presente — e ninguém tira a si mesmo.</li>
+      <li>O celular/computador passa de mão em mão: cada um clica no <b>próprio nome</b>, vê quem tirou e esconde de novo.</li>
+      <li>Ninguém conta para ninguém! 🤫 No dia da festa, cada um entrega o presente ao seu amigo secreto (e muitas vezes faz um suspense antes de revelar quem é).</li>
+    </ol>`,
+    nameLabel:"Nome do participante", namePh:"Ex.: Siobhán", add:"+ Adicionar",
+    count:(n)=> n===0 ? "Nenhum participante ainda." : n<3 ? `${n} participante(s) — precisa de pelo menos 3.` : `${n} participantes ✔`,
+    exclLabel:"Restrições (opcional) — quem NÃO pode tirar quem",
+    exclHelp:"Útil para casais ou pessoas da mesma casa. A regra vale nos dois sentidos.",
+    exAdd:"Adicionar regra", exclPick:"— escolha —", exclItem:(a,b)=>`${a} ✕ ${b} (não se tiram)`,
+    budgetLabel:"Valor do presente", dateLabel:"Dia da troca de presentes",
+    draw:"🎲 Fazer o sorteio!",
+    errEmpty:"Digite um nome.", errDup:"Esse nome já está na lista.", errMin:"Precisa de pelo menos 3 participantes.",
+    errImpossible:"Não foi possível sortear com essas restrições. Remova alguma regra.",
+    errSame:"Escolha duas pessoas diferentes.", errExists:"Essa regra já existe.",
+    revealTitle:"Sorteio feito! 🎉",
+    revealLead:"Passe o celular/computador de mão em mão. Cada pessoa clica no próprio nome — sozinha, sem ninguém espiando — e descobre quem tirou.",
+    progress:(s,n)=>`${s} de ${n} já viram quem tiraram`,
+    edit:"✏️ Editar participantes", redraw:"🔄 Sortear de novo", showAll:"🕵️ Ver todos (organizador)", hideAll:"🙈 Esconder lista",
+    budget:"💶 Valor", date:"📅 Troca",
+    hello:(n)=>`Olá, ${n}!`,
+    confirmMe:"Confirme que é você mesmo e que <b>ninguém está espiando</b> 👀",
+    itsMe:"Sou eu — revelar!", cancel:"Cancelar",
+    seenAlready:(n)=>`${n}, você já viu o seu amigo secreto.`,
+    seeAgain:"Esqueceu? Pode ver de novo — mas só você!",
+    seeAgainBtn:"Ver de novo", opening:"Abrindo o presente...",
+    youGive:(n)=>`${n}, você vai dar presente para:`,
+    keepSecret:"Guarde segredo! 🤫",
+    hide:"Já memorizei — esconder",
+    confirmRedraw:"Fazer um novo sorteio? O resultado atual será perdido e todos precisarão ver de novo.",
+    confirmEdit:"Voltar para editar? O sorteio atual será apagado.",
+    confirmAll:"Isso mostra TODOS os pares e estraga a surpresa para quem está olhando. Continuar?",
+    giver:"Quem dá", receiver:"Para quem",
+    allDone:"Todo mundo já viu! Agora é só comprar os presentes 🎁 Nollaig Shona!",
+    footer:"Feito com ☘️ e ❄️ para o Natal de 2026 em",
+    cd:["dias","horas","min","seg"], cdDone:"🎄 Feliz Natal! Nollaig Shona! 🎄",
+    music:"Música", fmtDate:"pt-BR"
+  },
+  en:{
+    title:"Secret Santa",
+    place:"Bundoran (Bun Dobhráin) · Co. Donegal · Ireland — Christmas 2026",
+    setupTitle:"Who's taking part?",
+    setupLead:"Add everyone's name, then hit the draw!",
+    howTitle:"How does Secret Santa work? 🤔",
+    howBody:`<ol>
+      <li>Everyone's name goes in here.</li>
+      <li>The draw secretly decides <b>who buys a gift for whom</b>. Each person gives <b>one</b> gift and gets <b>one</b> gift — nobody draws themselves.</li>
+      <li>Pass the phone/laptop around: each person taps <b>their own name</b>, sees who they got, and hides it again.</li>
+      <li>Don't tell anyone! 🤫 On the day, everyone hands over their gift.</li>
+    </ol>`,
+    nameLabel:"Participant's name", namePh:"e.g. Siobhán", add:"+ Add",
+    count:(n)=> n===0 ? "No participants yet." : n<3 ? `${n} participant(s) — you need at least 3.` : `${n} participants ✔`,
+    exclLabel:"Rules (optional) — who must NOT draw whom",
+    exclHelp:"Handy for couples or people in the same house. Works both ways.",
+    exAdd:"Add rule", exclPick:"— choose —", exclItem:(a,b)=>`${a} ✕ ${b} (can't draw each other)`,
+    budgetLabel:"Gift budget", dateLabel:"Gift exchange date",
+    draw:"🎲 Do the draw!",
+    errEmpty:"Type a name.", errDup:"That name is already on the list.", errMin:"You need at least 3 participants.",
+    errImpossible:"Couldn't make a draw with those rules. Remove one.",
+    errSame:"Pick two different people.", errExists:"That rule already exists.",
+    revealTitle:"The draw is done! 🎉",
+    revealLead:"Pass the phone/laptop around. Each person taps their own name — alone, no peeking — to find out who they got.",
+    progress:(s,n)=>`${s} of ${n} have seen their match`,
+    edit:"✏️ Edit participants", redraw:"🔄 Draw again", showAll:"🕵️ Show all (organiser)", hideAll:"🙈 Hide list",
+    budget:"💶 Budget", date:"📅 Exchange",
+    hello:(n)=>`Hi, ${n}!`,
+    confirmMe:"Make sure it's really you and <b>nobody is peeking</b> 👀",
+    itsMe:"It's me — reveal!", cancel:"Cancel",
+    seenAlready:(n)=>`${n}, you've already seen your Secret Santa.`,
+    seeAgain:"Forgot? You can look again — just you!",
+    seeAgainBtn:"Show again", opening:"Opening the gift...",
+    youGive:(n)=>`${n}, you're buying a gift for:`,
+    keepSecret:"Keep it secret! 🤫",
+    hide:"Got it — hide",
+    confirmRedraw:"Do a new draw? The current result will be lost and everyone has to look again.",
+    confirmEdit:"Go back and edit? The current draw will be deleted.",
+    confirmAll:"This shows ALL pairs and spoils the surprise for anyone watching. Continue?",
+    giver:"Giver", receiver:"Gives to",
+    allDone:"Everyone has seen their match! Time to go shopping 🎁 Nollaig Shona!",
+    footer:"Made with ☘️ and ❄️ for Christmas 2026 in",
+    cd:["days","hours","min","sec"], cdDone:"🎄 Happy Christmas! Nollaig Shona! 🎄",
+    music:"Music", fmtDate:"en-IE"
+  }
+};
+
+/* =========================================================
+   Estado + armazenamento
+   ========================================================= */
+const KEY = "amigoSecretoBundoran2026";
+let S = { lang:"pt", people:[], excl:[], budget:"€20", date:"2026-12-24", result:null, seen:[] };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+const $ = (id)=>document.getElementById(id);
+const L = ()=>T[S.lang];
+const esc = (s)=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = (s)=>s.trim().toLocaleLowerCase();
+
+/* =========================================================
+   Sorteio
+   - Embaralha os nomes e forma um único círculo:
+     A → B → C → ... → A. Assim todo mundo dá e recebe
+     exatamente um presente e ninguém tira a si mesmo.
+   - Se houver restrições, tenta de novo até achar um válido.
+   ========================================================= */
+function secureRandom(n){
+  if (window.crypto && crypto.getRandomValues){
+    const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n;
+  }
+  return Math.floor(Math.random()*n);
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for (let i=a.length-1;i>0;i--){ const j=secureRandom(i+1); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function blocked(a,b){
+  return S.excl.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
+}
+function draw(){
+  const people = S.people.slice();
+  for (let attempt=0; attempt<20000; attempt++){
+    const order = shuffle(people);
+    let ok = true; const res = {};
+    for (let i=0;i<order.length;i++){
+      const giver = order[i], receiver = order[(i+1)%order.length];
+      if (giver===receiver || blocked(giver,receiver)){ ok=false; break; }
+      res[giver] = receiver;
+    }
+    if (ok) return res;
+  }
+  return null;
+}
+
+/* =========================================================
+   Renderização
+   ========================================================= */
+function applyLang(){
+  document.documentElement.lang = S.lang==="pt" ? "pt-BR" : "en-IE";
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const v = L()[el.dataset.i]; if (typeof v==="string") el.innerHTML = v;
+  });
+  document.querySelectorAll("[data-ph]").forEach(el=> el.placeholder = L()[el.dataset.ph]);
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active", b.dataset.lang===S.lang));
+  document.title = `${L().title} · Bundoran 2026`;
+  renderSetup(); renderReveal(); fillTracks(); if (typeof tick==="function") tick();
+}
+
+function renderSetup(){
+  $("names").innerHTML = S.people.map((p,i)=>
+    `<li>${esc(p)} <button aria-label="remover" data-rm="${i}">✕</button></li>`).join("");
+  $("count").textContent = L().count(S.people.length);
+  const opts = `<option value="">${L().exclPick}</option>` + S.people.map(p=>`<option>${esc(p)}</option>`).join("");
+  const a=$("exA").value, b=$("exB").value;
+  $("exA").innerHTML = opts; $("exB").innerHTML = opts;
+  if (S.people.includes(a)) $("exA").value=a;
+  if (S.people.includes(b)) $("exB").value=b;
+  $("excl").innerHTML = S.excl.map(([x,y],i)=>
+    `<li><span>${esc(L().exclItem(x,y))}</span><button data-exrm="${i}" aria-label="remover">✕</button></li>`).join("");
+  $("budget").value = S.budget; $("date").value = S.date;
+  $("drawBtn").disabled = S.people.length < 3;
+}
+
+function fmtDate(d){
+  if (!d) return "";
+  const [y,m,dd] = d.split("-").map(Number);
+  return new Date(y,m-1,dd).toLocaleDateString(L().fmtDate,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+
+function renderReveal(){
+  const has = !!S.result;
+  $("setup").classList.toggle("hidden", has);
+  $("reveal").classList.toggle("hidden", !has);
+  if (!has) return;
+  const n = S.people.length, s = S.seen.length;
+  const info = [];
+  if (S.budget) info.push(`<span>${L().budget}: <b>${esc(S.budget)}</b></span>`);
+  if (S.date) info.push(`<span>${L().date}: <b>${esc(fmtDate(S.date))}</b></span>`);
+  $("info").innerHTML = info.join("");
+  $("progress").textContent = s===n ? L().allDone : L().progress(s,n);
+  $("barFill").style.width = (n? s/n*100 : 0) + "%";
+  $("grid").innerHTML = S.people.map(p=>
+    `<button class="gift ${S.seen.includes(p)?"seen":""}" data-who="${esc(p)}"><span>${esc(p)}</span></button>`).join("");
+  if ($("allWrap").dataset.open==="1") showAllTable(); else $("allWrap").innerHTML="";
+  $("allBtn").innerHTML = $("allWrap").dataset.open==="1" ? L().hideAll : L().showAll;
+}
+
+function showAllTable(){
+  $("allWrap").innerHTML = `<table class="all"><tr><td><b>${L().giver}</b></td><td></td><td><b>${L().receiver}</b></td></tr>` +
+    S.people.map(p=>`<tr><td>${esc(p)}</td><td>🎁 →</td><td>${esc(S.result[p])}</td></tr>`).join("") + `</table>`;
+}
+
+function flash(text){ $("msg").textContent = text; clearTimeout(flash.t); flash.t=setTimeout(()=>$("msg").textContent="",3500); }
+
+/* =========================================================
+   Eventos — configuração
+   ========================================================= */
+function addName(){
+  const v = $("nameIn").value.replace(/\s+/g," ").trim();
+  if (!v) return flash(L().errEmpty);
+  if (S.people.some(p=>norm(p)===norm(v))) return flash(L().errDup);
+  S.people.push(v); $("nameIn").value=""; $("nameIn").focus();
+  save(); renderSetup(); jingle();
+}
+$("addBtn").onclick = addName;
+$("nameIn").addEventListener("keydown", e=>{ if (e.key==="Enter"){ e.preventDefault(); addName(); }});
+$("names").onclick = e=>{
+  const i = e.target.dataset.rm; if (i===undefined) return;
+  const name = S.people[i];
+  S.people.splice(i,1);
+  S.excl = S.excl.filter(([x,y])=>x!==name && y!==name);
+  save(); renderSetup();
+};
+$("exAdd").onclick = ()=>{
+  const a=$("exA").value, b=$("exB").value;
+  if (!a || !b || a===b) return flash(L().errSame);
+  if (blocked(a,b)) return flash(L().errExists);
+  S.excl.push([a,b]); save(); renderSetup();
+};
+$("excl").onclick = e=>{
+  const i = e.target.dataset.exrm; if (i===undefined) return;
+  S.excl.splice(i,1); save(); renderSetup();
+};
+$("budget").oninput = e=>{ S.budget = e.target.value; save(); };
+$("date").onchange = e=>{ S.date = e.target.value; save(); };
+$("drawBtn").onclick = ()=>{
+  if (S.people.length<3) return flash(L().errMin);
+  const r = draw();
+  if (!r) return flash(L().errImpossible);
+  S.result = r; S.seen = []; save();
+  $("allWrap").dataset.open="0";
+  renderReveal(); confetti(); window.scrollTo({top:0,behavior:"smooth"});
+};
+
+/* =========================================================
+   Eventos — revelação
+   ========================================================= */
+$("grid").onclick = e=>{
+  const btn = e.target.closest(".gift"); if (!btn) return;
+  openFor(btn.dataset.who);
+};
+function modal(html){ $("modalBox").innerHTML = html; $("modal").classList.add("open"); }
+function closeModal(){ $("modal").classList.remove("open"); $("modalBox").innerHTML=""; }
+function openFor(name){
+  const already = S.seen.includes(name);
+  modal(`
+    <div style="font-size:48px">${already?"🔁":"🎅"}</div>
+    <h3>${esc(already ? L().seenAlready(name) : L().hello(name))}</h3>
+    <p>${already ? L().seeAgain : L().confirmMe}</p>
+    <div class="btns">
+      <button class="btn ghost" id="mCancel">${L().cancel}</button>
+      <button class="btn red" id="mGo">${already ? L().seeAgainBtn : L().itsMe}</button>
+    </div>`);
+  $("mCancel").onclick = closeModal;
+  $("mGo").onclick = ()=>{
+    modal(`<div class="box-anim">🎁</div><p>${L().opening}</p>`);
+    setTimeout(()=>{
+      const rec = S.result[name];
+      const info = [S.budget?`${L().budget}: <b>${esc(S.budget)}</b>`:"", S.date?`${L().date}: <b>${esc(fmtDate(S.date))}</b>`:""].filter(Boolean).join("<br>");
+      modal(`
+        <p>${esc(L().youGive(name))}</p>
+        <div class="bigname">${esc(rec)}</div>
+        <p style="font-size:30px;margin:0">🎁☘️🎄</p>
+        <p>${info}</p>
+        <p class="warn">${L().keepSecret}</p>
+        <div class="btns"><button class="btn" id="mHide">${L().hide}</button></div>`);
+      confetti(30);
+      $("mHide").onclick = ()=>{
+        if (!S.seen.includes(name)) S.seen.push(name);
+        save(); closeModal(); renderReveal();
+      };
+    }, 1400);
+  };
+}
+$("redrawBtn").onclick = ()=>{
+  if (!confirm(L().confirmRedraw)) return;
+  const r = draw(); if (!r) return alert(L().errImpossible);
+  S.result = r; S.seen = []; $("allWrap").dataset.open="0"; save(); renderReveal(); confetti();
+};
+$("editBtn").onclick = ()=>{
+  if (!confirm(L().confirmEdit)) return;
+  S.result = null; S.seen = []; $("allWrap").dataset.open="0"; save(); renderSetup(); renderReveal();
+};
+$("allBtn").onclick = ()=>{
+  const open = $("allWrap").dataset.open==="1";
+  if (!open && !confirm(L().confirmAll)) return;
+  $("allWrap").dataset.open = open ? "0" : "1"; renderReveal();
+};
+document.querySelectorAll(".lang button").forEach(b=> b.onclick = ()=>{ S.lang=b.dataset.lang; save(); applyLang(); });
+
+/* =========================================================
+   Contagem regressiva para o Natal de 2026 (horário da Irlanda)
+   ========================================================= */
+function tick(){
+  const target = new Date("2026-12-25T00:00:00Z").getTime(); // Irlanda em dezembro = UTC+0
+  let d = target - Date.now();
+  if (d <= 0){ $("countdown").innerHTML = `<div class="cd"><b>${L().cdDone}</b></div>`; return; }
+  const parts = [Math.floor(d/864e5), Math.floor(d/36e5)%24, Math.floor(d/6e4)%60, Math.floor(d/1e3)%60];
+  $("countdown").innerHTML = parts.map((v,i)=>`<div class="cd"><b>${v}</b><small>${L().cd[i]}</small></div>`).join("");
+}
+setInterval(tick,1000);
+
+/* =========================================================
+   Neve
+   ========================================================= */
+(function snow(){
+  const c = $("snow"), ctx = c.getContext("2d"); let W,H,flakes=[];
+  function size(){ W=c.width=innerWidth; H=c.height=innerHeight;
+    const n = Math.min(160, Math.floor(W*H/9000));
+    flakes = Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.6,s:Math.random()*.8+.3,d:Math.random()*Math.PI*2}));
+  }
+  size(); addEventListener("resize",size);
+  (function loop(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle="rgba(255,255,255,.85)"; ctx.beginPath();
+    for (const f of flakes){
+      f.d += .01; f.y += f.s; f.x += Math.sin(f.d)*.5;
+      if (f.y>H+5){ f.y=-5; f.x=Math.random()*W; }
+      ctx.moveTo(f.x,f.y); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    }
+    ctx.fill(); requestAnimationFrame(loop);
+  })();
+})();
+
+function confetti(n=60){
+  const em = ["☘️","🎄","⭐","❄️","🎁","🔔","🍀"];
+  for (let i=0;i<n;i++){
+    const s = document.createElement("div"); s.className="confetti";
+    s.textContent = em[i%em.length];
+    s.style.left = Math.random()*100+"vw";
+    s.style.animationDuration = (2.2+Math.random()*2.5)+"s";
+    s.style.animationDelay = (Math.random()*.6)+"s";
+    s.style.fontSize = (16+Math.random()*18)+"px";
+    document.body.appendChild(s); setTimeout(()=>s.remove(),5600);
+  }
+}
+
+/* =========================================================
+   Música — sintetizada no navegador (Web Audio API),
+   sem arquivos externos. Melodias de domínio público.
+   Timbre de "tin whistle" irlandês + sinos + bodhrán.
+   ========================================================= */
+const NOTE = {C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11};
+function freq(n){ const m=n.match(/^([A-G]#?)(\d)$/); const midi=(+m[2]+1)*12+NOTE[m[1]]; return 440*Math.pow(2,(midi-69)/12); }
+function seq(str){ return str.trim().split(/\s+/).map(t=>{ const [n,d]=t.split(":"); return [n, d===undefined?1:parseFloat(d)]; }); }
+
+const washerA = "B4 G4 G4 D4 G4 G4 B4 G4 B4 D5 C5 B4 C5 A4 A4 E4 A4 A4 C5 B4 C5 E5 D5 C5 B4 G4 G4 D4 G4 G4 B4 G4 B4 D5 C5 B4 C5 B4 C5 A4 D5 C5";
+const TRACKS = [
+  { id:"wash", pt:"☘️ The Irish Washerwoman (jig irlandesa)", en:"☘️ The Irish Washerwoman (Irish jig)",
+    tempo:300, wave:"square", vol:.07, drone:"G3", bodhran:3, bells:false,
+    notes: seq(`D5 C5 ${washerA} B4 G4 G4 G4 D5 C5 ${washerA} B4 G4 G4 G4:3`) },
+  { id:"jingle", pt:"🔔 Jingle Bells", en:"🔔 Jingle Bells",
+    tempo:190, wave:"triangle", vol:.16, bells:true, bodhran:0,
+    notes: seq(`B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4
+                C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 B4 A4 A4 B4 A4:2 D5:2
+                B4 B4 B4:2 B4 B4 B4:2 B4 D5 G4:1.5 A4:.5 B4:4
+                C5 C5 C5:1.5 C5:.5 C5 B4 B4 B4:.5 B4:.5 D5 D5 C5 A4 G4:4`) },
+  { id:"silent", pt:"⭐ Silent Night (Oíche Chiúin)", en:"⭐ Silent Night (Oíche Chiúin)",
+    tempo:140, wave:"triangle", vol:.17, bells:true, bodhran:0,
+    notes: seq(`G4:1.5 A4:.5 G4 E4:3 G4:1.5 A4:.5 G4 E4:3
+                D5:2 D5 B4:3 C5:2 C5 G4:3
+                A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3
+                A4:2 A4 C5:1.5 B4:.5 A4 G4:1.5 A4:.5 G4 E4:3
+                D5:2 D5 F5:1.5 D5:.5 B4 C5:3 E5:3
+                C5:1.5 G4:.5 E4 G4:1.5 F4:.5 D4 C4:6`) }
+];
+
+let audio = null, master = null, playing = false, loopTimer = null, nextStart = 0;
+function fillTracks(){
+  const sel = $("trackSel"), cur = sel.value || "wash";
+  sel.innerHTML = TRACKS.map(t=>`<option value="${t.id}">${t[S.lang]}</option>`).join("");
+  sel.value = cur;
+}
+function tone(f, start, dur, wave, vol, dest){
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type = wave; o.frequency.value = f;
+  const lfo = audio.createOscillator(), lg = audio.createGain();
+  lfo.frequency.value = 5.2; lg.gain.value = f*0.005; lfo.connect(lg).connect(o.frequency);
+  g.gain.setValueAtTime(0.0001,start);
+  g.gain.exponentialRampToValueAtTime(vol,start+0.015);
+  g.gain.exponentialRampToValueAtTime(vol*0.55,start+Math.min(0.25,dur*0.5));
+  g.gain.exponentialRampToValueAtTime(0.0001,start+dur*0.97);
+  o.connect(g).connect(dest);
+  o.start(start); o.stop(start+dur); lfo.start(start); lfo.stop(start+dur);
+}
+function bell(f, start, dest){
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type="sine"; o.frequency.value=f*2;
+  g.gain.setValueAtTime(0.0001,start); g.gain.exponentialRampToValueAtTime(.05,start+.005);
+  g.gain.exponentialRampToValueAtTime(0.0001,start+1.2);
+  o.connect(g).connect(dest); o.start(start); o.stop(start+1.25);
+}
+function drum(start, dest, accent){
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.type="sine"; o.frequency.setValueAtTime(accent?140:110,start); o.frequency.exponentialRampToValueAtTime(45,start+.18);
+  g.gain.setValueAtTime(accent?.5:.28,start); g.gain.exponentialRampToValueAtTime(0.0001,start+.22);
+  o.connect(g).connect(dest); o.start(start); o.stop(start+.25);
+}
+function schedule(track, t0){
+  const spb = 60/track.tempo; let t = t0;
+  for (const [n,d] of track.notes){
+    const dur = d*spb;
+    tone(freq(n), t, dur*0.95, track.wave, track.vol, master);
+    if (track.bells && d>=1) bell(freq(n), t, master);
+    t += dur;
+  }
+  const total = t - t0;
+  if (track.drone){ // bordão de gaita (uilleann pipes)
+    const o=audio.createOscillator(), g=audio.createGain(); o.type="sawtooth"; o.frequency.value=freq(track.drone);
+    const lp=audio.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=600;
+    g.gain.setValueAtTime(0.0001,t0); g.gain.linearRampToValueAtTime(.035,t0+.4); g.gain.setValueAtTime(.035,t-.3); g.gain.linearRampToValueAtTime(0.0001,t);
+    o.connect(lp).connect(g).connect(master); o.start(t0); o.stop(t);
+  }
+  if (track.bodhran){ // tambor bodhrán: 2 batidas por compasso de 6/8
+    const beats = Math.floor(total/spb);
+    for (let i=2;i<beats;i+=track.bodhran) drum(t0+i*spb, master, ((i-2)/track.bodhran)%2===0);
+  }
+  return total;
+}
+function startMusic(){
+  audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+  if (audio.state==="suspended") audio.resume();
+  master = audio.createGain(); master.gain.value = .9; master.connect(audio.destination);
+  const track = TRACKS.find(t=>t.id===$("trackSel").value) || TRACKS[0];
+  playing = true; nextStart = audio.currentTime + .1;
+  const loop = ()=>{
+    if (!playing) return;
+    const len = schedule(track, nextStart);
+    nextStart += len + 0.8;
+    loopTimer = setTimeout(loop, (nextStart - audio.currentTime - 1)*1000);
+  };
+  loop();
+  $("playBtn").textContent="❚❚"; $("playBtn").classList.add("on");
+}
+function stopMusic(){
+  playing = false; clearTimeout(loopTimer);
+  if (master){ const m=master; m.gain.setTargetAtTime(0,audio.currentTime,.05); setTimeout(()=>m.disconnect(),400); master=null; }
+  $("playBtn").textContent="▶"; $("playBtn").classList.remove("on");
+}
+$("playBtn").onclick = ()=> playing ? stopMusic() : startMusic();
+$("trackSel").onchange = ()=>{ if (playing){ stopMusic(); startMusic(); } };
+function jingle(){ // "plim" ao adicionar um nome
+  if (!playing) return;
+  bell(freq("E5"), audio.currentTime, master); bell(freq("B5"), audio.currentTime+.08, master);
+}
+
+/* ---------- init ---------- */
+applyLang(); tick();
+</script>
+</body>
+</html>
